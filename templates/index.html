@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3f6fa">
+<title>HealthMonitor | ECG Dashboard</title>
+<style>
+:root{--bg:#f3f6fa;--panel:#fff;--ink:#14263b;--muted:#63768a;--line:#e1e8ef;--teal:#087d79;--soft:#e6f5f3;--red:#bc3c50;--amber:#94600e;--nav:#14283e;--shadow:0 3px 12px #15283c06}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "Segoe UI",Arial,sans-serif}button,a{font:inherit}button{cursor:pointer}a{text-decoration:none;color:inherit}button:focus-visible,a:focus-visible{outline:3px solid #2eb8af;outline-offset:3px}.layout{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}.sidebar{position:sticky;top:0;height:100vh;background:var(--nav);color:#d7e4ef;padding:26px 18px;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:11px;color:white;font-weight:700;font-size:19px;letter-spacing:-.7px}.brand-icon{width:38px;height:38px;border-radius:11px;background:#23a69a;display:grid;place-items:center;color:white}.brand-icon svg{width:25px;height:25px}.sidebar .sub{font-size:11px;color:#a7b9c9;margin:4px 0 35px 49px}.nav-label{font-size:10px;letter-spacing:1.3px;color:#a3b6c9;font-weight:700;margin:0 12px 8px}.nav{display:grid;gap:5px}.nav a{padding:12px;border-radius:8px;display:flex;align-items:center;gap:12px;color:#cbd8e5;font-size:13px}.nav a:hover,.nav a.active{background:#27445b;color:#fff}.nav a.active{box-shadow:inset 3px 0 #35c4b5}.nav svg,.inline-icon{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}.side-bottom{margin-top:auto;border-top:1px solid #365064;padding:18px 10px 0;color:#a9bacb;font-size:11px}.side-bottom strong{display:block;color:#e1eaf3;font-size:13px;margin-bottom:4px}
+main{min-width:0;padding:28px 32px 40px;max-width:1600px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;gap:18px;align-items:center;margin-bottom:27px}.top h1{font-size:30px;line-height:1.2;letter-spacing:-1px;margin:0 0 6px}.muted{color:var(--muted);font-size:13px}.top-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:9px 13px;font-weight:600;font-size:13px;white-space:nowrap}.btn:hover{background:#eff5f8}.btn.primary{background:var(--teal);color:#fff;border-color:var(--teal)}.btn.primary:hover{background:#066762}.btn:disabled{opacity:.5;cursor:wait}.pill{display:inline-flex;align-items:center;gap:7px;border-radius:30px;padding:6px 10px;font-size:11px;font-weight:700;background:#edf1f5;color:var(--muted);white-space:nowrap}.dot{width:7px;height:7px;display:inline-block;border-radius:50%;background:currentColor}.good{background:var(--soft)!important;color:#08716c!important}.warn{background:#fef2d9!important;color:#875a10!important}.bad{background:#fde8eb!important;color:#af3549!important}.statusbar{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:13px 17px;background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:20px;font-size:12px}.statusbar .item{display:flex;align-items:center;gap:8px}.statusbar .last{margin-left:auto;color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:20px}.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}.card{padding:18px;min-width:0}.card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--muted);font-size:13px;font-weight:600}.metric-icon{width:35px;height:35px;border-radius:10px;display:grid;place-items:center;background:#e6f5f3;color:#0d817c;flex:none}.metric-icon svg{width:19px;height:19px}.metric-icon.rose{background:#fcebed;color:#c34f60}.metric-icon.gold{background:#fff1e0;color:#a66b18}.metric-icon.blue{background:#e9f1fb;color:#386bb0}.metric-value{font-size:35px;font-weight:700;letter-spacing:-1.6px;line-height:1.3;margin:12px 0 5px;white-space:nowrap;font-variant-numeric:tabular-nums}.unit{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:0;margin-left:5px}.metric-foot{color:var(--muted);font-size:11px;min-height:18px}.two{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(280px,1fr);gap:18px;margin-bottom:20px}.panel{min-width:0;padding:20px}.panel h2{font-size:16px;letter-spacing:-.25px;margin:0 0 3px}.heading{display:flex;justify-content:space-between;align-items:flex-start;gap:9px;margin-bottom:17px;flex-wrap:wrap}.heading p{margin:0}.segmented{display:flex;background:#f1f5f8;padding:3px;border-radius:8px;gap:2px}.segmented button{background:transparent;border:none;border-radius:6px;padding:6px 9px;font-size:11px;color:var(--muted);font-weight:600}.segmented button.selected{background:#fff;color:var(--teal);box-shadow:0 1px 4px #22334418}.chart-wrap{position:relative;margin:12px 0 8px;height:244px}.chart-wrap canvas{display:block;width:100%;height:100%}.chart-legend{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:11px;color:var(--muted)}.legend-line{display:inline-block;width:18px;height:3px;background:var(--teal);vertical-align:middle;margin-right:6px;border-radius:3px}.ml-top{display:flex;gap:13px;align-items:center;background:#eef6f8;border:1px solid #dcebee;border-radius:12px;padding:15px;margin:14px 0}.ml-top .metric-icon{width:42px;height:42px;background:#dcefed}.ml-top strong{display:block;font-size:15px;line-height:1.3}.ml-top small{color:var(--muted);font-size:11px}.detail{display:flex;justify-content:space-between;gap:13px;align-items:center;border-bottom:1px solid #edf1f4;padding:10px 0;font-size:12px}.detail span:first-child{color:var(--muted)}.detail strong{text-align:right;font-weight:600}.note{font-size:11px;line-height:1.5;color:var(--muted);margin:12px 0 0}.range{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:3px;margin-top:12px}.range span{text-align:center;font-size:10px;color:var(--muted);border-top:5px solid #f3be73;padding-top:6px}.range span:nth-child(2){border-color:#6dc4aa}.range span:nth-child(3){border-color:#e78f9c}.toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.toolbar .btn{font-size:12px;white-space:normal;text-align:center}.toolbar .wide{grid-column:1/-1}.feedback{margin-top:12px;min-height:22px;color:var(--muted);font-size:12px;overflow-wrap:anywhere}.alert-list{display:grid;gap:8px;max-height:286px;overflow:auto}.alert-item{padding:10px 12px;border:1px solid var(--line);border-radius:9px}.alert-meta{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11px;color:var(--muted);margin-bottom:7px}.alert-message{font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}.empty{color:var(--muted);font-size:12px;padding:20px 8px;text-align:center}.table-wrap{overflow:auto;max-height:360px}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:12px}th,td{text-align:left;padding:12px;border-bottom:1px solid #e8edf2}th{font-size:11px;color:var(--muted);font-weight:600;position:sticky;top:0;background:white}td{font-variant-numeric:tabular-nums}tbody tr:last-child td{border:0}.footer{font-size:11px;color:var(--muted);margin-top:15px}.section{scroll-margin-top:18px}.errorline{color:var(--red);overflow-wrap:anywhere;margin:0 0 12px;font-size:12px;display:none}
+@media(max-width:1250px){main{padding:24px}.card{padding:14px}.metric-value{font-size:29px}.layout{grid-template-columns:200px minmax(0,1fr)}}
+@media(max-width:1050px){.layout{grid-template-columns:1fr}.sidebar{height:auto;position:static;flex-flow:row wrap;align-items:center;gap:12px;padding:12px 18px}.sidebar .sub,.nav-label,.side-bottom{display:none}.nav{display:flex;flex-wrap:wrap}.nav a{padding:8px;font-size:12px}.nav a.active{box-shadow:none}.brand{font-size:17px}.brand-icon{width:32px;height:32px}.two{grid-template-columns:minmax(0,1.6fr) minmax(250px,1fr)}}
+@media(max-width:730px){main{padding:18px 14px}.top{align-items:flex-start;flex-direction:column}.top h1{font-size:25px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.two{grid-template-columns:1fr;gap:12px}.statusbar{gap:10px}.statusbar .last{margin-left:0;width:100%}.panel{padding:16px}.chart-wrap{height:220px}.nav{gap:2px}.nav a{gap:6px}.nav a svg{width:14px;height:14px}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+ <div class="brand"><span class="brand-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span>HealthMonitor</div>
+ <div class="sub">ESP32 · ECG monitoring</div>
+ <div class="nav-label">MONITORING</div>
+ <nav class="nav">
+ <a class="active" href="#overview"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Overview</a>
+ <a href="#analysis"><svg viewBox="0 0 24 24"><path d="M3 17l5-6 4 3 8-9M3 3v18h18"/></svg>ECG &amp; analysis</a>
+ <a href="#notifications"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>Notifications</a>
+ <a href="#readings"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16M8 3v18"/></svg>Recent readings</a>
+ </nav>
+ <div class="side-bottom"><strong>Research prototype</strong>AD8232 + DHT11<br>Not a clinical monitoring device.</div>
+</aside>
+<main id="overview">
+ <header class="top">
+  <div><h1>ECG monitoring dashboard</h1><div class="muted">Live sensor readings and experimental heart-rate analysis</div></div>
+  <div class="top-actions"><span class="pill" id="liveBadge"><i class="dot"></i>Connecting</span><a class="btn" href="/csv"><svg class="inline-icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Export CSV</a></div>
+ </header>
+ <div class="statusbar">
+  <div class="item"><span class="muted">Firebase</span><span id="firebase" class="pill">Waiting</span></div>
+  <div class="item"><span class="muted">Electrodes</span><span id="leads" class="pill">Unknown</span></div>
+  <div class="item"><span class="muted">Signal status</span><span id="signal" class="pill">Waiting</span></div>
+  <div class="last">Last reading: <strong id="updated">—</strong></div>
+ </div>
+ <p class="errorline" id="error" role="status"></p>
+ <div class="cards">
+  <article class="card"><div class="card-head">Heart rate<span class="metric-icon rose"><svg class="inline-icon" viewBox="0 0 24 24"><path d="M20.8 8a5 5 0 0 0-9-3 5 5 0 0 0-9 3c0 5 9 11 9 11s9-6 9-11Z"/><path d="M3 11h5l2-3 3 6 2-3h6"/></svg></span></div><div class="metric-value"><span id="bpm">—</span><span class="unit">BPM</span></div><div class="metric-foot" id="bpmHint">Waiting for valid peaks</div></article>
+  <article class="card"><div class="card-head">ECG raw ADC<span class="metric-icon"><svg class="inline-icon" viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg></span></div><div class="metric-value"><span id="ecg">—</span><span class="unit">counts</span></div><div class="metric-foot">AD8232 analog input</div></article>
+  <article class="card"><div class="card-head">Temperature<span class="metric-icon gold"><svg class="inline-icon" viewBox="0 0 24 24"><path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0ZM12 9v8"/></svg></span></div><div class="metric-value"><span id="temperature">—</span><span class="unit">°C</span></div><div class="metric-foot">Ambient air · DHT11</div></article>
+  <article class="card"><div class="card-head">Humidity<span class="metric-icon blue"><svg class="inline-icon" viewBox="0 0 24 24"><path d="M12 3c4 5 7 8 7 12a7 7 0 0 1-14 0c0-4 3-7 7-12Z"/></svg></span></div><div class="metric-value"><span id="humidity">—</span><span class="unit">% RH</span></div><div class="metric-foot">Relative humidity · DHT11</div></article>
+ </div>
+ <section id="analysis" class="two section">
+  <article class="panel">
+   <div class="heading"><div><h2>ECG sensor trend</h2><p class="muted">Recent Firebase ADC readings</p></div><div class="segmented" role="group" aria-label="Chart metric"><button class="selected" data-metric="ecg" aria-pressed="true">ECG</button><button data-metric="bpm" aria-pressed="false">BPM</button></div></div>
+   <div class="chart-wrap"><canvas id="chart" role="img" aria-label="Recent ECG raw ADC trend"></canvas></div>
+   <div class="chart-legend"><span><i class="legend-line"></i><span id="chartLabel">Raw ADC counts</span></span><span id="samples">0 readings</span></div>
+   <p class="note">Firebase receives periodic samples. This graph is a trend, not a full-resolution P–QRS–T ECG waveform.</p>
+  </article>
+  <article class="panel">
+   <div class="heading"><div><h2>ML prediction</h2><p class="muted">Isolation Forest · experimental</p></div></div>
+   <div class="ml-top" id="mlBox"><span class="metric-icon"><svg class="inline-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v7m0 6v7M2 12h7m6 0h7M5 5l4 4m6 6 4 4M19 5l-4 4m-6 6-4 4"/></svg></span><div><small>Model result</small><strong id="mlResult">Unavailable</strong></div></div>
+   <div class="detail"><span>Input</span><strong id="mlInput">Waiting for BPM</strong></div>
+   <div class="detail"><span>Demo BPM classification</span><strong id="classification">Unavailable</strong></div>
+   <div class="detail"><span>Lead-off pins</span><strong id="leadPins">LO+ — / LO− —</strong></div>
+   <div class="range" aria-label="Configured demonstration thresholds"><span>Below 60</span><span>60–100 BPM</span><span>Above 100</span></div>
+   <p class="note">Trained on synthetic BPM values only. This is an anomaly demonstration, not a prediction of disease, blood pressure or medical risk.</p>
+  </article>
+ </section>
+ <section id="notifications" class="two section">
+  <article class="panel">
+   <div class="heading"><div><h2>Telegram notification test</h2><p class="muted">Send labeled demo messages to your configured bot.</p></div></div>
+   <div class="toolbar">
+    <button class="btn primary wide" data-test="test"><svg class="inline-icon" viewBox="0 0 24 24"><path d="m3 11 18-8-7 18-3-7-8-3Zm8 3 10-11"/></svg>Send connection test</button>
+    <button class="btn" data-test="high">High BPM demo</button><button class="btn" data-test="low">Low BPM demo</button>
+    <button class="btn" data-test="normal">Normal BPM demo</button><button class="btn" data-test="disconnect">Lead-off demo</button>
+   </div>
+   <div class="feedback" id="testFeedback" role="status">No test sent yet.</div>
+   <p class="note">Demo messages do not modify actual Firebase readings. Live alerts are handled by the Python backend when it is running.</p>
+  </article>
+  <article class="panel">
+   <div class="heading"><div><h2>Alert history</h2><p class="muted">Live prototype and demo messages</p></div><span id="alertCount" class="pill">0 alerts</span></div>
+   <div id="alerts" class="alert-list"><div class="empty">No alerts have been recorded.</div></div>
+  </article>
+ </section>
+ <section id="readings" class="panel section">
+  <div class="heading"><div><h2>Recent readings</h2><p class="muted">Newest samples first</p></div><a class="btn" href="/csv">Download CSV</a></div>
+  <div class="table-wrap"><table><thead><tr><th>Time</th><th>BPM</th><th>ECG ADC</th><th>Temp. °C</th><th>Humidity %</th><th>Status</th><th>ML result</th></tr></thead><tbody id="rows"><tr><td colspan="7" class="empty">Waiting for readings.</td></tr></tbody></table></div>
+ </section>
+ <footer class="footer">Educational prototype · Sensor results and Telegram alerts are unvalidated and must not be used for diagnosis or emergency monitoring.</footer>
+</main>
+</div>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const set=(id,v)=>{$(id).textContent=v};
+const num=v=>v!==null&&v!==undefined&&v!==""&&Number.isFinite(Number(v))?Number(v):null;
+const fmt=(v,d=0)=>num(v)===null?"—":num(v).toFixed(d);
+const statusClass=s=>/HIGH|LOW|DISCONNECT|ERROR|FAIL|INVALID/i.test(String(s))?"bad":/WAIT|STALE|CONNECTING|UNAVAILABLE|UNKNOWN/i.test(String(s))?"warn":/NORMAL|CONNECTED|FRESH|LIVE|SENT/i.test(String(s))?"good":"";
+function pill(id,label,kind){const e=$(id);e.className="pill "+(kind||"");e.replaceChildren();const dot=document.createElement("i");dot.className="dot";e.append(dot,document.createTextNode(label));}
+let history=[],metric="ecg",lastOnline=false,busy=false,lastAlertSignature="",lastRowsSignature="";
+function showError(message){set("error",message);$("error").style.display=message?"block":"none";}
+function render(data){
+ const s=data.state||{};history=Array.isArray(data.history)?data.history:[];
+ const status=String(s.status||"Waiting for readings");
+ const firebase=String(s.firebase||"Unknown");
+ const fresh=s.data_fresh===true&&firebase==="CONNECTED";
+ const loP=num(s.lo_plus),loM=num(s.lo_minus);
+ const leads=firebase==="CONNECTED"&&fresh&&loP!==null&&loM!==null?(loP===0&&loM===0&&s.connected!==false?"Connected":"Disconnected"):"Unknown";
+ const valid=fresh&&leads==="Connected"&&s.bpm_valid!==false&&num(s.bpm)!==null&&num(s.bpm)>0;
+ lastOnline=fresh;
+ pill("liveBadge",fresh?"Live data":firebase==="CONNECTED"?"Waiting for fresh data":"Not live",fresh?"good":"warn");
+ pill("firebase",firebase,statusClass(firebase));pill("leads",leads,statusClass(leads));pill("signal",status,statusClass(status));
+ set("updated",num(s.timestamp)!==null?new Date(num(s.timestamp)*(num(s.timestamp)>1e12?1:1000)).toLocaleTimeString():s.time||"—");
+ set("bpm",valid?fmt(s.bpm,1):"—");set("ecg",fmt(s.ecg));set("temperature",fmt(s.temperature,1));set("humidity",fmt(s.humidity,1));
+ set("bpmHint",valid?"Estimated · signal detected":fresh?"Waiting for valid peaks":"No fresh BPM");
+ set("mlResult",valid?(s.ml||"Unavailable"):"Unavailable");set("mlInput",valid?fmt(s.bpm,1)+" BPM":"Waiting for valid BPM");set("classification",valid?status:"Unavailable");
+ set("leadPins",fresh?"LO+ "+fmt(loP)+" / LO− "+fmt(loM):"LO+ — / LO− —");
+ $("mlBox").className="ml-top "+(valid&&/outside/i.test(s.ml||"")?"warn":"");
+ showError(fresh?"":firebase==="CONNECTED"?"Latest values may be old; waiting for a fresh Firebase timestamp.":"Backend status: "+status);
+ const alerts=Array.isArray(data.alerts)?data.alerts:[];set("alertCount",alerts.length+" alerts");
+ const alertSig=JSON.stringify(alerts);
+ if(alertSig!==lastAlertSignature){lastAlertSignature=alertSig;$("alerts").replaceChildren();if(!alerts.length){const e=document.createElement("div");e.className="empty";e.textContent="No alerts have been recorded.";$("alerts").append(e);}else alerts.forEach(a=>{const item=document.createElement("div");item.className="alert-item";const meta=document.createElement("div");meta.className="alert-meta";const time=document.createElement("span");time.textContent=a.time||"—";const badge=document.createElement("span");badge.className="pill "+(a.sent?"good":"bad");badge.textContent=a.sent?"Sent":"Failed";meta.append(time,badge);const msg=document.createElement("div");msg.className="alert-message";msg.textContent=(a.message||"")+(!a.sent&&a.error?"\nError: "+a.error:"");item.append(meta,msg);$("alerts").append(item);});}
+ const rows=history.slice(-20).reverse(),sig=JSON.stringify(rows);
+ if(sig!==lastRowsSignature){lastRowsSignature=sig;$("rows").replaceChildren();if(!rows.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=7;td.className="empty";td.textContent="Waiting for readings.";tr.append(td);$("rows").append(tr);}else rows.forEach(r=>{const tr=document.createElement("tr");[r.time||"—",fmt(r.bpm,1),fmt(r.ecg),fmt(r.temperature,1),fmt(r.humidity,1),r.status||"—",r.ml||"—"].forEach((v,i)=>{const td=document.createElement("td");if(i===5){const b=document.createElement("span");b.className="pill "+statusClass(v);b.textContent=v;td.append(b);}else td.textContent=v;tr.append(td);});$("rows").append(tr);});}
+ draw();
+}
+function draw(){
+ const canvas=$("chart"),rect=canvas.getBoundingClientRect(),w=rect.width,h=rect.height,dpr=window.devicePixelRatio||1;
+ if(!w||!h)return;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+ const ctx=canvas.getContext("2d");ctx.scale(dpr,dpr);
+ const points=history.map(r=>({v:num(r[metric]),t:r.time||""})),values=points.map(p=>p.v).filter(v=>v!==null);
+ set("samples",values.length+" readings");set("chartLabel",metric==="ecg"?"Raw ADC counts":"Estimated BPM");canvas.setAttribute("aria-label",metric==="ecg"?"ECG raw ADC trend":"Estimated BPM trend");
+ const l=49,r=12,t=14,b=28,pw=Math.max(1,w-l-r),ph=Math.max(1,h-t-b);
+ let lo=0,hi=metric==="ecg"?4095:200;
+ if(values.length){const min=Math.min(...values),max=Math.max(...values);const step=metric==="ecg"?Math.max(10,Math.ceil((max-min)/4/10)*10):Math.max(5,Math.ceil((max-min)/4/5)*5);lo=Math.max(0,Math.floor((min-step)/step)*step);hi=Math.ceil((max+step)/step)*step;if(hi<=lo)hi=lo+step*4;}
+ const y=v=>t+(hi-v)/(hi-lo)*ph,x=i=>l+(points.length>1?i/(points.length-1)*pw:pw/2);
+ ctx.font="10px Segoe UI, Arial";ctx.textAlign="right";ctx.textBaseline="middle";
+ for(let i=0;i<=4;i++){const yy=t+i*ph/4;ctx.strokeStyle="#e4ecf1";ctx.beginPath();ctx.moveTo(l,yy);ctx.lineTo(w-r,yy);ctx.stroke();ctx.fillStyle="#63768a";ctx.fillText(Math.round(hi-i*(hi-lo)/4),l-8,yy);}
+ if(!values.length){ctx.fillStyle="#63768a";ctx.textAlign="center";ctx.font="12px Segoe UI, Arial";ctx.fillText("Waiting for "+(metric==="bpm"?"valid BPM":"Firebase samples"),l+pw/2,t+ph/2);return;}
+ if(points.length>1){ctx.fillStyle="#63768a";ctx.textBaseline="top";[0,Math.floor((points.length-1)/2),points.length-1].filter((v,i,a)=>a.indexOf(v)===i).forEach(i=>{ctx.textAlign=i===0?"left":i===points.length-1?"right":"center";ctx.fillText(points[i].t,x(i),h-b+9);});}
+ ctx.strokeStyle="#087d79";ctx.lineWidth=2;ctx.lineJoin="round";ctx.lineCap="round";ctx.beginPath();let open=false;points.forEach((p,i)=>{if(p.v===null){open=false;return;}if(!open){ctx.moveTo(x(i),y(p.v));open=true;}else ctx.lineTo(x(i),y(p.v));});ctx.stroke();
+ ctx.fillStyle="#087d79";points.forEach((p,i)=>{if(p.v!==null&&(points.length<40||i===points.length-1)){ctx.beginPath();ctx.arc(x(i),y(p.v),points.length<40?2.5:3,0,Math.PI*2);ctx.fill();}});
+}
+async function update(){if(busy)return;busy=true;try{const response=await fetch("/data",{cache:"no-store",signal:AbortSignal.timeout(8000)});if(!response.ok)throw new Error("HTTP "+response.status);render(await response.json());}catch(e){lastOnline=false;pill("liveBadge","Backend offline","bad");pill("firebase","Unavailable","bad");pill("signal","Waiting","warn");pill("leads","Unknown","warn");set("bpm","—");set("bpmHint","No fresh readings");set("mlResult","Unavailable");set("mlInput","Waiting for valid BPM");set("classification","Unavailable");set("leadPins","LO+ — / LO− —");showError("Cannot reach the Python backend. Previously received readings may be old.");}finally{busy=false;}}
+document.querySelectorAll("[data-metric]").forEach(button=>button.addEventListener("click",()=>{metric=button.dataset.metric;document.querySelectorAll("[data-metric]").forEach(b=>{b.classList.toggle("selected",b===button);b.setAttribute("aria-pressed",b===button?"true":"false");});draw();}));
+document.querySelectorAll("[data-test]").forEach(button=>button.addEventListener("click",async()=>{const buttons=document.querySelectorAll("[data-test]");buttons.forEach(b=>b.disabled=true);set("testFeedback","Sending Telegram test…");try{const response=await fetch("/test",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mode:button.dataset.test}),signal:AbortSignal.timeout(20000)});const result=await response.json();set("testFeedback",result.sent?"Telegram message sent successfully.":"Telegram failed: "+(result.error||"check bot configuration and terminal output."));}catch(e){set("testFeedback","Test request failed. Check Flask and your network.");}finally{buttons.forEach(b=>b.disabled=false);update();}}));
+document.querySelectorAll(".nav a").forEach(a=>a.addEventListener("click",()=>{document.querySelectorAll(".nav a").forEach(b=>b.classList.toggle("active",b===a));}));
+window.addEventListener("resize",draw);update();setInterval(update,1200);
+</script>
+</body>
+</html>

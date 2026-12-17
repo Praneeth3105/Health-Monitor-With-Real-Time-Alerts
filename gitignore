@@ -1,0 +1,43 @@
+# Python virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Private configuration and credentials
+.env
+.env.*
+!.env.example
+firebase_key.json
+firebase-key.json
+*serviceAccountKey*.json
+*firebase-adminsdk*.json
+secrets.h
+config.local.h
+*.pem
+*.key
+*.p12
+
+# Python cache and generated files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+*.egg-info/
+*.log
+health.csv
+health_*.csv
+
+# Arduino build artifacts
+*.bin
+*.elf
+*.map
+
+# Local editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
