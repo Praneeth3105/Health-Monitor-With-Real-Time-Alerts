@@ -11,23 +11,23 @@
 // 1. WIFI CONFIGURATION
 // ==========================================
 
-const char* WIFI_SSID = "OnePlus Nord CE 2 Lite 5G";
-const char* WIFI_PASSWORD = "AKTM@2231";
+const char* WIFI_SSID = "";
+const char* WIFI_PASSWORD = "";
 
 // ==========================================
 // 2. FIREBASE CONFIGURATION
 // ==========================================
 
-const char* API_KEY = "AIzaSyATmCKNqXBIrLQGynyNR3LSY7zvTSR1bLk";
+const char* API_KEY = "";
 
 const char* DATABASE_URL =
-    "https://ecg-project-bbe98-default-rtdb.firebaseio.com";
+    "";
 
 const char* DEVICE_EMAIL =
-    "muvvalapraneeth@gmail.com";
+    "";
 
 const char* DEVICE_PASSWORD =
-    "AKTM@2231";
+    "";
 
 const char* DATA_PATH = "/health/latest";
 
